@@ -44,22 +44,22 @@ export function StatsSection() {
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-semibold text-[#fafafa] mb-4">
-            Confiado por <span className="font-serif italic text-[#c9a961]">Milhares</span>
+            Confiado por <span className="font-serif italic text-[#c9a961]">Cientos</span>
           </h2>
           <p className="text-[#ffffff] text-lg max-w-xl mx-auto">
-            Manaus - AM • Beleza, cosméticos e cuidados pessoais
+            Maracaibo • Estética Facial & Micropigmentación Premium
           </p>
         </div>
 
         <div className="flex flex-wrap justify-center gap-6 md:gap-8">
           <div className="stat-card">
-            <MovingDotCard target={135} duration={2500} label="Clientes satisfeitas" />
+            <MovingDotCard target={135} duration={2500} label="Clientas felices" />
           </div>
           <div className="stat-card">
-            <MovingDotCard target={5} duration={2000} label="Anos de Experiência" />
+            <MovingDotCard target={5} duration={2000} label="Años de Experiencia" />
           </div>
           <div className="stat-card">
-            <MovingDotCard target={6} duration={2000} label="Técnicas e especialidades" />
+            <MovingDotCard target={8} duration={2000} label="Cursos y Masterclasses" />
           </div>
         </div>
       </div>

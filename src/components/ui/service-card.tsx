@@ -78,7 +78,7 @@ export function ServiceCard({
             
             <div className="my-1">
               <span className="font-serif text-3xl md:text-4xl font-bold text-[#c9a961]">
-                R$ 100
+                $ 100
               </span>
               <span className="text-[#ffffff] text-sm ml-2">/ {duration}</span>
             </div>
@@ -94,7 +94,7 @@ export function ServiceCard({
               variant="gold"
               className="w-full rounded-full py-5 text-center font-medium text-[#0a0a0a] transition-all duration-500 group-hover:bg-[#fafafa] group-hover:text-[#0a0a0a] shadow-xl group-hover:shadow-[#c9a961]/20"
             >
-              Agendar
+              Reservar
             </Button>
           </div>
         </div>

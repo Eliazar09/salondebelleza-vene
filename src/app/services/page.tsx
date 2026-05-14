@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion"
 import Link from "next/link"
-import { Scissors, Sparkles, Crown, Clock, ChevronRight, ArrowRight } from "lucide-react"
+import { Sparkles, Crown, Clock, ChevronRight, ArrowRight, Eye, Star } from "lucide-react"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
@@ -13,121 +13,114 @@ import { SquishyCard } from "@/components/ui/squishy-card"
 import { ServiceCard } from "@/components/ui/service-card"
 import { MovingDotCard } from "@/components/ui/moving-dot-card"
 
-const hairServices = [
+const microServices = [
   {
-    name: "Alisamento capilar",
-    description: "Fios alinhados, brilho e leveza com técnica personalizada.",
-    price: "R$ 100",
-    duration: "A definir",
+    name: "Micropigmentación",
+    description: "Cejas perfectas con técnica avanzada y acabado natural.",
+    price: "$ 20",
+    duration: "2h",
     image: beautyImages.gallery[0].srcLarge,
+    badge: "Estelar",
   },
   {
-    name: "Alisamento + finalização",
-    description: "Tratamento + alinhamento + finalização para um acabamento impecável.",
-    price: "R$ 100",
-    duration: "A definir",
-    image: beautyImages.gallery[6].srcLarge,
+    name: "Microblading",
+    description: "Diseño pelo a pelo hiperrealista para una mirada impactante.",
+    price: "$ 15",
+    duration: "1.5h",
+    image: beautyImages.gallery[1].srcLarge,
     badge: "Popular",
   },
   {
-    name: "Selagem / alinhamento",
-    description: "Redução de frizz e disciplina dos fios com resultado natural.",
-    price: "R$ 100",
-    duration: "A definir",
-    image: beautyImages.gallery[10].srcLarge,
+    name: "Microshading",
+    description: "Efecto polvo para cejas más definidas y sofisticadas.",
+    price: "$ 25",
+    duration: "2h",
+    image: beautyImages.gallery[2].srcLarge,
   },
   {
-    name: "Escova e finalização",
-    description: "Modelagem e acabamento para valorizar o caimento do cabelo.",
-    price: "R$ 100",
-    duration: "A definir",
-    image: beautyImages.gallery[3].srcLarge,
+    name: "Neutralización de Labios",
+    description: "Corrige el tono y resalta la belleza natural de tus labios.",
+    price: "$ 20",
+    duration: "2h",
+    image: beautyImages.gallery[5].srcLarge,
+    badge: "Tendencia",
   },
   {
-    name: "Tratamento de brilho",
-    description: "Nutrição e luminosidade para realçar a saúde dos fios.",
-    price: "R$ 100",
-    duration: "A definir",
-    image: beautyImages.gallery[11].srcLarge,
+    name: "Microlips",
+    description: "Color, definición y volumen visual para tus labios.",
+    price: "$ 25",
+    duration: "2h",
+    image: beautyImages.gallery[9].srcLarge,
   },
   {
-    name: "Alisamento premium",
-    description: "Técnica avançada com acabamento sofisticado e toque sedoso.",
-    price: "R$ 100",
-    duration: "A definir",
-    image: beautyImages.gallery[7].srcLarge,
-    badge: "Tendência",
+    name: "Delineado de Ojos",
+    description: "Realza tu mirada de forma permanente con elegancia.",
+    price: "$ 20",
+    duration: "1.5h",
+    image: beautyImages.gallery[8].srcLarge,
   },
 ]
 
-const shaveServices = [
+const eyeServices = [
   {
-    name: "Extensão fio a fio",
-    description: "Efeito natural para realçar o olhar com delicadeza.",
-    price: "R$ 100",
-    duration: "A definir",
-    image: beautyImages.gallery[1].srcLarge,
+    name: "Lifting de Pestañas",
+    description: "Elevación natural y curvatura perfecta para tus pestañas.",
+    price: "$ 15",
+    duration: "1h",
+    image: beautyImages.gallery[4].srcLarge,
   },
   {
-    name: "Volume brasileiro",
-    description: "Mais presença, leveza e acabamento uniforme.",
-    price: "R$ 100",
-    duration: "A definir",
-    image: beautyImages.gallery[4].srcLarge,
-    badge: "Clássico",
+    name: "Pestañas Pelo a Pelo",
+    description: "Volumen y longitud personalizada para una mirada de lujo.",
+    price: "$ 25",
+    duration: "2h",
+    image: beautyImages.gallery[6].srcLarge,
+    badge: "Premium",
+  },
+]
+
+const facialServices = [
+  {
+    name: "Limpieza Facial Profunda",
+    description: "Elimina impurezas y renueva la luminosidad de tu piel.",
+    price: "$ 20",
+    duration: "1.5h",
+    image: beautyImages.gallery[10].srcLarge,
+  },
+  {
+    name: "Hidratación VIP",
+    description: "Tratamiento intensivo para una piel de seda y radiante.",
+    price: "$ 15",
+    duration: "1h",
+    image: beautyImages.gallery[11].srcLarge,
+    badge: "Especial",
   },
 ]
 
 const popularServices = [
   {
-    title: "Alisamento capilar",
-    price: "R$ 100",
-    duration: "A definir",
-    description: "Brilho, alinhamento e acabamento natural para o seu estilo.",
+    title: "Micropigmentación",
+    price: "$ 20",
+    duration: "2h",
+    description: "La técnica favorita para cejas perfectas en Maracaibo.",
     image: beautyImages.gallery[0].srcLarge,
-    badge: "Mais Popular",
+    badge: "Más Solicitado",
   },
   {
-    title: "Extensão de cílios",
-    price: "R$ 100",
-    duration: "A definir",
-    description: "O olhar em destaque com técnica e leveza.",
+    title: "Microblading",
+    price: "$ 15",
+    duration: "1.5h",
+    description: "Diseño hiperrealista que transforma tu rostro.",
     image: beautyImages.gallery[1].srcLarge,
-    badge: "Tendência",
+    badge: "Tendencia",
   },
   {
-    title: "Design de sobrancelhas",
-    price: "R$ 100",
-    duration: "A definir",
-    description: "Simetria e definição para valorizar seus traços.",
-    image: beautyImages.gallery[2].srcLarge,
+    title: "Microlips",
+    price: "$ 25",
+    duration: "2h",
+    description: "Color y definición premium para unos labios de impacto.",
+    image: beautyImages.gallery[9].srcLarge,
     badge: "Premium",
-  },
-]
-
-
-const beardServices = [
-  {
-    name: "Design de sobrancelhas",
-    description: "Mapeamento, simetria e naturalidade para um resultado elegante.",
-    price: "R$ 100",
-    duration: "A definir",
-    image: beautyImages.gallery[2].srcLarge,
-  },
-  {
-    name: "Design + henna",
-    description: "Preenchimento suave para corrigir falhas e harmonizar o olhar.",
-    price: "R$ 100",
-    duration: "A definir",
-    image: beautyImages.gallery[5].srcLarge,
-    badge: "Premium",
-  },
-  {
-    name: "Brow shaping",
-    description: "Acabamento detalhado para um desenho limpo e sofisticado.",
-    price: "R$ 100",
-    duration: "A definir",
-    image: beautyImages.gallery[8].srcLarge,
   },
 ]
 
@@ -153,17 +146,17 @@ export default function ServicesPage() {
         <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/70 via-[#0a0a0a]/50 to-[#0a0a0a]" />
         <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-6">
           <div className="flex items-center gap-2 text-[#ffffff] text-xs tracking-widest mb-4">
-            <Link href="/" className="hover:text-[#fafafa] transition-colors">Início</Link>
+            <Link href="/" className="hover:text-[#fafafa] transition-colors">Inicio</Link>
             <ChevronRight size={12} />
-            <span className="text-[#fafafa]">Serviços</span>
+            <span className="text-[#fafafa]">Servicios</span>
           </div>
           <AnimatedText 
-            text="Nossos Serviços" 
+            text="Nuestros Servicios" 
             gradientColors="linear-gradient(90deg, #c9a961, #fff, #c9a961)"
-            textClassName="text-[3rem] md:text-[5rem] font-bold"
+            textClassName="text-[2.5rem] md:text-[5rem] font-bold"
           />
           <p className="text-[#ffffff] text-lg mt-4 max-w-xl">
-            Alisamento, cílios e sobrancelhas com acabamento impecável
+            Micropigmentación y Estética Facial Premium en Maracaibo
           </p>
         </div>
       </div>
@@ -173,10 +166,10 @@ export default function ServicesPage() {
         titleComponent={
           <div className="mb-8">
             <h2 className="text-3xl md:text-5xl font-semibold text-[#fafafa] mb-4">
-              A <span className="font-serif italic text-[#c9a961]">Experiência</span>
+              La <span className="font-serif italic text-[#c9a961]">Experiencia</span> MiamiStylls
             </h2>
             <p className="text-[#ffffff] max-w-md mx-auto">
-              Um espaço pensado para você se sentir confiante e bem cuidada
+              Un santuario de belleza diseñado para resaltar tu mejor versión
             </p>
           </div>
         }
@@ -192,11 +185,11 @@ export default function ServicesPage() {
             <source src={beautyImages.videos.booking} type="video/mp4" />
           </video>
           <div className="absolute inset-0 bg-[#0a0a0a]/60 flex items-center justify-center">
-            <div className="text-center">
+            <div className="text-center px-6">
               <h3 className="text-2xl md:text-4xl font-semibold text-[#fafafa] mb-2">
-                Beleza & <span className="font-serif italic text-[#c9a961]">autoestima</span> em cada detalhe
+                Arte y <span className="font-serif italic text-[#c9a961]">precisión</span> en cada trazo
               </h3>
-              <p className="text-[#ffffff]">Técnica, cuidado e um resultado que parece natural</p>
+              <p className="text-[#ffffff]">Ana Rodriguez • Especialista en Micropigmentación</p>
             </div>
           </div>
         </div>
@@ -212,10 +205,10 @@ export default function ServicesPage() {
           className="text-center mb-12"
         >
           <h2 className="text-3xl md:text-4xl font-semibold text-[#fafafa] mb-4">
-            Serviços <span className="font-serif italic text-[#c9a961]">Mais</span> Populares
+            Servicios <span className="font-serif italic text-[#c9a961]">Exclusivos</span>
           </h2>
           <p className="text-[#ffffff] max-w-xl mx-auto">
-            Os queridinhos para realçar o olhar e deixar o cabelo impecável
+            Nuestras especialidades más solicitadas por clientas que buscan perfección
           </p>
         </motion.div>
 
@@ -234,17 +227,17 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Stats Section - Moving Dot Card */}
+      {/* Stats Section */}
       <section className="py-20 px-4 md:px-12 max-w-7xl mx-auto">
         <div className="flex flex-wrap justify-center gap-6 md:gap-8">
-          <MovingDotCard target={135} duration={2500} label="Clientes atendidas" />
-          <MovingDotCard target={5} duration={2000} label="Anos de experiência" />
-          <MovingDotCard target={6} duration={2000} label="Técnicas e especialidades" />
+          <MovingDotCard target={150} duration={2500} label="Clientas felices" />
+          <MovingDotCard target={5} duration={2000} label="Años de experiencia" />
+          <MovingDotCard target={12} duration={2000} label="Masterclasses dictadas" />
         </div>
       </section>
 
-      {/* Hair Services */}
-      <section id="straight" className="py-20 px-4 md:px-12 max-w-7xl mx-auto">
+      {/* Micropigmentation Services */}
+      <section id="micro" className="py-20 px-4 md:px-12 max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -253,15 +246,15 @@ export default function ServicesPage() {
           className="mb-12"
         >
           <h2 className="text-3xl md:text-4xl font-semibold text-[#fafafa] mb-4">
-            Alisamento <span className="font-serif italic text-[#c9a961]">capilar</span>
+            Micropigmentación <span className="font-serif italic text-[#c9a961]">Avanzada</span>
           </h2>
           <p className="text-[#ffffff] max-w-xl">
-            Alinhamento dos fios com técnica e cuidado para um resultado elegante
+            Técnicas modernas para resaltar cejas, labios y ojos con resultados naturales y duraderos
           </p>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {hairServices.map((service, index) => (
+          {microServices.map((service, index) => (
             <motion.div
               key={service.name}
               initial={{ opacity: 0, y: 20 }}
@@ -282,8 +275,8 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Shave Services */}
-      <section id="lashes" className="py-20 px-4 md:px-12 max-w-7xl mx-auto bg-[#0f0f0f]">
+      {/* Eye Services */}
+      <section id="eyes" className="py-20 px-4 md:px-12 max-w-7xl mx-auto bg-[#0f0f0f]">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -292,15 +285,15 @@ export default function ServicesPage() {
           className="mb-12"
         >
           <h2 className="text-3xl md:text-4xl font-semibold text-[#fafafa] mb-4">
-            Extensão de <span className="font-serif italic text-[#c9a961]">cílios</span>
+            Mirada <span className="font-serif italic text-[#c9a961]">Impactante</span>
           </h2>
           <p className="text-[#ffffff] max-w-xl">
-            Do natural ao marcante, com leveza e acabamento profissional
+            Diseños personalizados de pestañas para una expresión radiante y sofisticada
           </p>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-          {shaveServices.map((service, index) => (
+          {eyeServices.map((service, index) => (
             <motion.div
               key={service.name}
               initial={{ opacity: 0, y: 20 }}
@@ -321,8 +314,8 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Beard Services */}
-      <section id="brows" className="py-20 px-4 md:px-12 max-w-7xl mx-auto">
+      {/* Facial Services */}
+      <section id="facial" className="py-20 px-4 md:px-12 max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -331,15 +324,15 @@ export default function ServicesPage() {
           className="mb-12"
         >
           <h2 className="text-3xl md:text-4xl font-semibold text-[#fafafa] mb-4">
-            Design de <span className="font-serif italic text-[#c9a961]">sobrancelhas</span>
+            Estética <span className="font-serif italic text-[#c9a961]">Facial</span>
           </h2>
           <p className="text-[#ffffff] max-w-xl">
-            Harmonia, simetria e definição para valorizar seus traços
+            Cuidado integral de la piel con protocolos premium para un rostro rejuvenecido
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {beardServices.map((service, index) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          {facialServices.map((service, index) => (
             <motion.div
               key={service.name}
               initial={{ opacity: 0, y: 20 }}
@@ -370,11 +363,11 @@ export default function ServicesPage() {
           className="bg-[#141414] border border-[#262626] rounded-2xl p-8 md:p-12 text-center"
         >
           <h2 className="text-2xl md:text-3xl font-semibold text-[#fafafa] mb-8">
-            Horário de <span className="font-serif italic text-[#c9a961]">Funcionamento</span>
+            Horario de <span className="font-serif italic text-[#c9a961]">Atención</span>
           </h2>
           <div className="space-y-4 max-w-sm mx-auto">
             <div className="flex justify-between py-3 border-b border-[#262626]">
-              <span className="text-[#ffffff]">Segunda - Sexta</span>
+              <span className="text-[#ffffff]">Lunes - Viernes</span>
               <span className="text-[#fafafa] font-medium">9h - 19h</span>
             </div>
             <div className="flex justify-between py-3 border-b border-[#262626]">
@@ -383,11 +376,7 @@ export default function ServicesPage() {
             </div>
             <div className="flex justify-between py-3">
               <span className="text-[#ffffff]">Domingo</span>
-              <span className="text-[#ef4444] font-medium">Fechado</span>
-            </div>
-            <div className="flex justify-between py-3 border-t border-[#262626] mt-2 pt-2">
-              <span className="text-[#c9a961] font-medium">Promo Terça</span>
-              <span className="text-[#c9a961] font-medium">Pagamento à vista</span>
+              <span className="text-[#ef4444] font-medium">Cerrado</span>
             </div>
           </div>
         </motion.div>
@@ -403,14 +392,14 @@ export default function ServicesPage() {
           className="max-w-4xl mx-auto text-center"
         >
           <h2 className="text-3xl md:text-5xl font-semibold text-[#fafafa] mb-6">
-            Pronto para ficar no seu <span className="font-serif italic text-[#c9a961]">melhor</span>?
+            ¿Lista para lucir tu <span className="font-serif italic text-[#c9a961]">mejor</span> versión?
           </h2>
           <p className="text-[#ffffff] text-lg mb-8 max-w-xl mx-auto">
-            Agende seu horário e sinta a diferença no espelho
+            Reserva tu cita con Ana Rodriguez y siente la diferencia de una atención premium
           </p>
           <Link href="/booking">
             <Button variant="gold" size="lg" className="h-14 px-10 rounded-full text-lg">
-              Agendar
+              Agenda tu cita
               <ArrowRight className="ml-2 w-5 h-5" />
             </Button>
           </Link>

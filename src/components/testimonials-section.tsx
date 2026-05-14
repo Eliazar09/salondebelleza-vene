@@ -7,21 +7,21 @@ import { Card } from "@/components/ui/card"
 
 const testimonials = [
   {
-    quote: "Ambiente lindo e atendimento impecável. Saí me sentindo renovada.",
+    quote: "La atención de Ana es de otro nivel. Mis cejas quedaron perfectas y muy naturales. ¡Súper recomendada!",
     author: "Denise Ramires",
     role: "Cliente Verificado",
     rating: 5,
   },
   {
-    quote: "Fiz cílios e ficou super natural. Delicado, leve e com acabamento perfeito.",
+    quote: "Me hice las pestañas y quedaron súper naturales. Delicadas, ligeras y con un acabado perfecto.",
     author: "Olívia Souza",
     role: "Cliente Verificado",
     rating: 5,
   },
   {
-    quote: "Meu alisamento ficou com muito brilho e zero frizz. Amei o cuidado em cada etapa.",
+    quote: "Me hice la neutralización de labios y el resultado superó mis expectativas. MiamiStylls es lujo puro.",
     author: "Nayara Monteiro",
-    role: "Local Guide",
+    role: "Guía Local",
     rating: 5,
   },
 ]
@@ -107,10 +107,10 @@ export function TestimonialsSection() {
           className="text-center mb-16"
         >
           <p className="text-[#c9a961] text-sm tracking-[0.3em] uppercase mb-4">
-            Avaliações
+            Reseñas
           </p>
           <h2 className="text-4xl lg:text-5xl font-semibold text-[#fafafa]">
-            O que dizem os <span className="font-serif italic text-[#c9a961]">Clientes</span>
+            Lo que dicen nuestros <span className="font-serif italic text-[#c9a961]">Clientes</span>
           </h2>
         </motion.div>
 

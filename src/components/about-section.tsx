@@ -16,10 +16,10 @@ export function AboutSection() {
           className="text-center mb-12"
         >
           <p className="text-[#c9a961] text-sm tracking-[0.3em] uppercase mb-3">
-            Quem Somos
+            Quiénes Somos
           </p>
           <h2 className="text-4xl lg:text-5xl font-semibold text-[#fafafa]">
-            Klissia <span className="font-serif italic text-[#c9a961]">Rayane</span>
+            Ana <span className="font-serif italic text-[#c9a961]">Rodriguez</span>
           </h2>
         </motion.div>
 
@@ -36,21 +36,21 @@ export function AboutSection() {
             <div className="relative aspect-[4/5] rounded-2xl overflow-hidden">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/videos/image.png"
-                alt="Klissia Rayane"
+                src="/ana.png"
+                alt="Ana Rodriguez"
                 className="w-full h-full object-cover"
               />
               {/* Overlay gradient */}
               <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a]/40 via-transparent to-transparent" />
             </div>
-            
+
             {/* Decorative border */}
             <div className="absolute -inset-3 border-2 border-[#c9a961]/30 rounded-2xl -z-10" />
-            
+
             {/* Badge */}
             <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-[#0a0a0a] border border-[#c9a961] rounded-full px-4 py-2 flex items-center gap-2 shadow-xl">
               <MapPin className="w-4 h-4 text-[#c9a961]" />
-              <span className="text-[#ffffff] text-sm font-medium">Manaus - AM</span>
+              <span className="text-[#ffffff] text-sm font-medium">Maracaibo</span>
             </div>
           </motion.div>
 
@@ -63,13 +63,13 @@ export function AboutSection() {
           >
             <div className="space-y-4 text-[#ffffff] text-base lg:text-lg leading-relaxed mb-6">
               <p>
-                Especialista em beleza e autoestima, transformo vidas através de serviços exclusivos em Manaus.
+                Especialista en micropigmentación y estética facial premium, transformo miradas a través de técnicas exclusivas en Maracaibo.
               </p>
               <p>
-                Com anos de experiência, me tornei referência em alisamentos capilares, extensão de cílios e design de sobrancelhas.
+                Con años de experiencia y formación continua, me he convertido en referente en Microblading, Microshading y Neutralización de labios.
               </p>
               <p className="text-[#c9a961] font-medium text-lg lg:text-xl">
-                Cada atendimento é único, personalizado e pensado para realçar sua beleza natural.
+                Fundadora de MiamiStylls, mi misión es resaltar tu belleza natural con elegancia y sofisticación.
               </p>
             </div>
 
@@ -77,15 +77,15 @@ export function AboutSection() {
             <div className="grid grid-cols-3 gap-3 mb-6">
               <div className="text-center p-3 bg-[#141414] border border-[#262626] rounded-xl hover:border-[#c9a961]/50 transition-colors">
                 <Sparkles className="w-6 h-6 text-[#c9a961] mx-auto mb-2" />
-                <p className="text-[#ffffff] text-sm font-medium">Alisamento</p>
+                <p className="text-[#ffffff] text-sm font-medium">Micro</p>
               </div>
               <div className="text-center p-3 bg-[#141414] border border-[#262626] rounded-xl hover:border-[#c9a961]/50 transition-colors">
                 <Heart className="w-6 h-6 text-[#c9a961] mx-auto mb-2" />
-                <p className="text-[#ffffff] text-sm font-medium">Cílios</p>
+                <p className="text-[#ffffff] text-sm font-medium">Pestañas</p>
               </div>
               <div className="text-center p-3 bg-[#141414] border border-[#262626] rounded-xl hover:border-[#c9a961]/50 transition-colors">
                 <Scissors className="w-6 h-6 text-[#c9a961] mx-auto mb-2" />
-                <p className="text-[#ffffff] text-sm font-medium">Sobrancelhas</p>
+                <p className="text-[#ffffff] text-sm font-medium">Cejas</p>
               </div>
             </div>
 
@@ -93,15 +93,15 @@ export function AboutSection() {
             <div className="flex flex-wrap gap-6">
               <div className="text-center">
                 <p className="text-3xl lg:text-4xl font-bold text-[#c9a961]">5+</p>
-                <p className="text-[#ffffff] text-sm mt-1">Anos de Experiência</p>
+                <p className="text-[#ffffff] text-sm mt-1">Años de Experiencia</p>
               </div>
               <div className="text-center">
                 <p className="text-3xl lg:text-4xl font-bold text-[#c9a961]">135+</p>
-                <p className="text-[#ffffff] text-sm mt-1">Clientes Satisfeitas</p>
+                <p className="text-[#ffffff] text-sm mt-1">Clientes Satisfechas</p>
               </div>
               <div className="text-center">
-                <p className="text-3xl lg:text-4xl font-bold text-[#c9a961]">Manaus</p>
-                <p className="text-[#ffffff] text-sm mt-1">Amazonas - Brasil</p>
+                <p className="text-3xl lg:text-4xl font-bold text-[#c9a961]">Maracaibo</p>
+                <p className="text-[#ffffff] text-sm mt-1">Sede Premium</p>
               </div>
             </div>
           </motion.div>

@@ -86,15 +86,15 @@ export function FinalCTA() {
 
           {/* Headline */}
           <h2 className="text-5xl lg:text-7xl font-semibold text-[#fafafa] leading-tight">
-            Beleza &
+            Belleza y
             <br />
-            autoestima em <span className="font-serif italic text-[#c9a961]">cada detalhe</span>.
+            autoestima en <span className="font-serif italic text-[#c9a961]">cada detalle</span>.
           </h2>
 
           {/* Subtext */}
           <p className="text-xl text-[#ffffff] max-w-[500px]">
-            Do alisamento ao olhar marcante e sobrancelhas definidas — com técnica,
-            cuidado e um resultado que parece natural.
+            Desde una mirada impactante hasta cejas perfectamente definidas — con técnica,
+            cuidado y un resultado natural de lujo.
           </p>
 
           {/* CTA */}
@@ -104,7 +104,7 @@ export function FinalCTA() {
               size="xl"
               className="rounded-full px-10 premium-shadow group text-base"
             >
-              Agende Seu Horário
+              Reserva tu cita
               <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
             </Button>
           </Link>
@@ -113,10 +113,10 @@ export function FinalCTA() {
           <div className="flex items-center gap-6 text-sm text-[#ffffff]">
             <span className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[#c9a961]" />
-              Vagas Disponíveis Hoje
+              Cupos disponibles hoy
             </span>
             <span className="hidden sm:inline">|</span>
-            <span className="hidden sm:inline">Experiência Premium Garantida</span>
+            <span className="hidden sm:inline">Experiencia Premium Garantizada</span>
           </div>
         </div>
       </div>

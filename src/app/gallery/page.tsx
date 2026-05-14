@@ -52,7 +52,7 @@ export default function GalleryPage() {
               className="mb-8 text-[#ffffff] hover:text-[#fafafa]"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
-              Voltar ao Início
+              Volver al Inicio
             </Button>
           </Link>
 
@@ -62,14 +62,14 @@ export default function GalleryPage() {
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }}
           >
             <p className="text-[#c9a961] text-sm tracking-[0.3em] uppercase mb-4">
-              Nosso Trabalho
+              Nuestro Trabajo
             </p>
             <h1 className="text-5xl lg:text-7xl font-semibold text-[#fafafa] mb-6">
-              A <span className="font-serif italic text-[#c9a961]">Galeria</span>
+              Nuestra <span className="font-serif italic text-[#c9a961]">Galería</span>
             </h1>
             <p className="text-[#ffffff] max-w-[600px] text-lg">
-              Uma coleção curada das nossas melhores transformações. Cada imagem representa
-              nosso compromisso com a excelência, o cuidado e a autoestima.
+              Una colección curada de nuestras mejores transformaciones en micropigmentación y estética facial. Cada imagen representa
+              el compromiso de Ana Rodriguez con la excelencia y el lujo.
             </p>
           </motion.div>
         </div>
@@ -133,7 +133,7 @@ export default function GalleryPage() {
             size="lg"
             className="rounded-full px-6 bg-[#c9a961] text-[#0a0a0a] hover:bg-[#d4b978] premium-shadow shadow-lg shadow-[#c9a961]/20 group"
           >
-            Agende seu horário
+            Reserva tu cita
             <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
           </Button>
         </Link>

@@ -74,7 +74,7 @@ export function SquishyCard({
             
             <div className="my-3">
               <span className="font-serif text-4xl font-bold text-[#c9a961]">
-                R$ 100
+                $ 100
               </span>
               <span className="text-[#ffffff] text-sm ml-2">/ {duration}</span>
             </div>
@@ -89,7 +89,7 @@ export function SquishyCard({
             <button
               className="w-full rounded-full border-2 border-[#c9a961] bg-[#c9a961] py-3 text-center font-medium text-[#0a0a0a] backdrop-blur transition-colors hover:bg-transparent hover:text-[#c9a961]"
             >
-              Agendar
+              Reservar
             </button>
           </div>
         </div>

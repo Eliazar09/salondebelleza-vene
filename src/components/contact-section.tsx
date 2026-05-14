@@ -16,10 +16,10 @@ export function ContactSection() {
           className="text-center mb-12"
         >
           <p className="text-[#c9a961] text-sm tracking-[0.3em] uppercase mb-3">
-            Contato
+            Contacto
           </p>
           <h2 className="text-4xl lg:text-5xl font-semibold text-[#fafafa]">
-            Nossas <span className="font-serif italic text-[#c9a961]">Redes Sociais</span>
+            Nuestras <span className="font-serif italic text-[#c9a961]">Redes Sociales</span>
           </h2>
         </motion.div>
 
@@ -33,7 +33,7 @@ export function ContactSection() {
         >
           {/* Instagram */}
           <a
-            href="https://www.instagram.com/studio_klissiarayane/"
+            href="https://www.instagram.com/MiamiStylls/"
             target="_blank"
             rel="noopener noreferrer"
             className="group p-6 bg-[#141414] border border-[#262626] rounded-2xl hover:border-[#c9a961]/50 transition-all duration-300 text-center"
@@ -42,12 +42,12 @@ export function ContactSection() {
               <Instagram className="w-7 h-7 text-[#c9a961]" />
             </div>
             <h3 className="text-xl font-semibold text-[#fafafa] mb-2">Instagram</h3>
-            <p className="text-[#ffffff] text-sm">@studio_klissiarayane</p>
+            <p className="text-[#ffffff] text-sm">@MiamiStylls</p>
           </a>
 
           {/* WhatsApp */}
           <a
-            href="https://wa.me/5592984034160"
+            href="https://wa.me/584141699512"
             target="_blank"
             rel="noopener noreferrer"
             className="group p-6 bg-[#141414] border border-[#262626] rounded-2xl hover:border-[#c9a961]/50 transition-all duration-300 text-center"
@@ -56,7 +56,7 @@ export function ContactSection() {
               <MessageCircle className="w-7 h-7 text-[#c9a961]" />
             </div>
             <h3 className="text-xl font-semibold text-[#fafafa] mb-2">WhatsApp</h3>
-            <p className="text-[#ffffff] text-sm">+55 (92) 98403-4160</p>
+            <p className="text-[#ffffff] text-sm">+58 414-1699512</p>
           </a>
 
           {/* Address */}
@@ -64,9 +64,8 @@ export function ContactSection() {
             <div className="w-14 h-14 rounded-full bg-[#c9a961]/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-[#c9a961]/20 transition-colors">
               <MapPin className="w-7 h-7 text-[#c9a961]" />
             </div>
-            <h3 className="text-xl font-semibold text-[#fafafa] mb-2">Endereço</h3>
-            <p className="text-[#ffffff] text-sm">Rua do Porto, 1014</p>
-            <p className="text-[#ffffff] text-sm">Compensa 2 - Manaus/AM</p>
+            <h3 className="text-xl font-semibold text-[#fafafa] mb-2">Dirección</h3>
+            <p className="text-[#ffffff] text-sm">Maracaibo, Venezuela</p>
           </div>
         </motion.div>
       </div>

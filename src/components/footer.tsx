@@ -12,33 +12,33 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
           {/* Brand */}
           <div>
-            <Link href="/" className="inline-block mb-4">
-              <span className="text-2xl font-semibold text-[#fafafa]">
-                Studio <span className="text-[#c9a961]">Klissia Rayane</span>
+            <Link href="/" className="inline-block mb-4 group">
+              <span className="text-3xl font-semibold tracking-tighter text-[#fafafa] transition-colors group-hover:text-[#c9a961]">
+                MIAMI STYLLS
               </span>
             </Link>
             <p className="text-[#ffffff] text-sm leading-relaxed mb-4">
-              Klissia Rayane é um espaço de beleza em Manaus - AM, com foco em alisamentos, extensão de cílios e design de sobrancelhas — sempre com um atendimento delicado e profissional.
+              MiamiStylls es un espacio de estética facial premium en Maracaibo, enfocado en micropigmentación, diseño de cejas y labios — siempre con una atención de lujo y profesional.
             </p>
             <div className="flex items-center gap-2 text-[#c9a961] text-sm">
               <Gift className="w-4 h-4" />
-              <span>Atendimento com hora marcada</span>
+              <span>Atención con cita previa</span>
             </div>
             <div className="flex items-center gap-2 text-[#c9a961] text-sm mt-2">
-              <span>Beleza & autoestima em cada detalhe</span>
+              <span>Belleza y autoestima en cada detalle</span>
             </div>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-[#fafafa] font-medium mb-4">Links Rápidos</h4>
+            <h4 className="text-[#fafafa] font-medium mb-4">Enlaces Rápidos</h4>
             <ul className="space-y-3">
               <li>
                 <Link
                   href="/"
                   className="text-[#ffffff] hover:text-[#c9a961] transition-colors text-sm"
                 >
-                  Início
+                  Inicio
                 </Link>
               </li>
               <li>
@@ -46,7 +46,7 @@ export function Footer() {
                   href="/services"
                   className="text-[#ffffff] hover:text-[#c9a961] transition-colors text-sm"
                 >
-                  Serviços
+                  Servicios
                 </Link>
               </li>
               <li>
@@ -54,7 +54,7 @@ export function Footer() {
                   href="/gallery"
                   className="text-[#ffffff] hover:text-[#c9a961] transition-colors text-sm"
                 >
-                  Galeria
+                  Galería
                 </Link>
               </li>
               <li>
@@ -62,7 +62,7 @@ export function Footer() {
                   href="/booking"
                   className="text-[#ffffff] hover:text-[#c9a961] transition-colors text-sm"
                 >
-                  Agendar
+                  Reservar
                 </Link>
               </li>
             </ul>
@@ -70,24 +70,24 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="text-[#fafafa] font-medium mb-4">Contato</h4>
+            <h4 className="text-[#fafafa] font-medium mb-4">Contacto</h4>
             <ul className="space-y-3">
               <li className="flex items-start gap-2 text-[#ffffff] text-sm">
                 <MapPin className="w-4 h-4 text-[#c9a961] mt-0.5 shrink-0" />
-                <span>Manaus - AM</span>
+                <span>Maracaibo, Venezuela</span>
               </li>
               <li className="flex items-center gap-2 text-[#ffffff] text-sm">
                 <Phone className="w-4 h-4 text-[#c9a961]" />
-                <a href="tel:95991267894" className="hover:text-[#c9a961] transition-colors">
-                  (95) 99126-7894
+                <a href="tel:584141699512" className="hover:text-[#c9a961] transition-colors">
+                  +58 414-1699512
                 </a>
               </li>
               <li className="flex items-start gap-2 text-[#ffffff] text-sm">
                 <Clock className="w-4 h-4 text-[#c9a961] mt-0.5 shrink-0" />
                 <div>
-                  <p>Seg-Sex: 9h – 19h</p>
+                  <p>Lun-Vie: 9h – 19h</p>
                   <p>Sábado: 9h – 17h</p>
-                  <p>Domingo: Fechado</p>
+                  <p>Domingo: Cerrado</p>
                 </div>
               </li>
             </ul>
@@ -111,7 +111,7 @@ export function Footer() {
                 <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
               </a>
               <a
-                href="https://maps.google.com/?q=Manaus+AM"
+                href="https://maps.google.com/?q=Maracaibo+Venezuela"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-[#1a1a1a] border border-[#262626] flex items-center justify-center text-[#ffffff] hover:border-[#c9a961] hover:text-[#c9a961] transition-colors"
@@ -125,10 +125,10 @@ export function Footer() {
         {/* Bottom */}
         <div className="pt-8 border-t border-[#262626] flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-[#ffffff] text-sm">
-            {currentYear} Klissia Rayane. Todos os direitos reservados.
+            {currentYear} MiamiStylls — Ana Rodriguez. Todos los derechos reservados.
           </p>
           <p className="text-[#ffffff] text-sm">
-            Manaus - AM
+            Maracaibo, Venezuela
           </p>
         </div>
       </div>

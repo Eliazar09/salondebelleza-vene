@@ -12,27 +12,28 @@ import { beautyImages } from "@/services/pexels"
 
 const services = [
   {
-    name: "Alisamento capilar",
-    description: "Fios alinhados, brilho e acabamento natural com técnica personalizada.",
-    price: "R$ 100",
-    duration: "A definir",
+    name: "Micropigmentación",
+    description: "Técnica avanzada para cejas perfectas y naturales con efecto duradero.",
+    price: "$ 20",
+    duration: "2h",
     image: beautyImages.gallery[0].srcLarge,
+    badge: "Estelar",
   },
   {
-    name: "Extensão de cílios",
-    description: "Volume na medida certa para realçar o olhar com leveza.",
-    price: "R$ 100",
-    duration: "A definir",
+    name: "Microblading",
+    description: "Diseño pelo a pelo para una mirada impactante y cejas hiperrealistas.",
+    price: "$ 15",
+    duration: "1.5h",
     image: beautyImages.gallery[1].srcLarge,
     badge: "Popular",
   },
   {
-    name: "Design de sobrancelhas",
-    description: "Simetria, definição e naturalidade para valorizar seus traços.",
-    price: "R$ 100",
-    duration: "A definir",
-    image: beautyImages.gallery[2].srcLarge,
-    badge: "Tendência",
+    name: "Neutralización de Labios",
+    description: "Corrige el tono y resalta la belleza natural de tus labios con suavidad.",
+    price: "$ 20",
+    duration: "2h",
+    image: beautyImages.gallery[5].srcLarge,
+    badge: "Tendencia",
   },
 ]
 
@@ -74,10 +75,10 @@ export function ServicesSection() {
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-5xl font-semibold text-[#fafafa] mb-4">
-            Nossos <span className="font-serif italic text-[#c9a961]">Serviços</span>
+            Nuestros <span className="font-serif italic text-[#c9a961]">Servicios</span>
           </h2>
           <p className="text-[#ffffff] text-lg max-w-xl mx-auto">
-            Técnicas que valorizam seus traços com delicadeza e sofisticação
+            Técnicas que valorizan tus rasgos con delicadeza y sofisticación
           </p>
         </div>
 
@@ -104,12 +105,12 @@ export function ServicesSection() {
         >
           <Link href="/services">
             <Button variant="outline" className="mr-4 border-[#262626] text-[#fafafa] hover:bg-[#1a1a1a]">
-              Ver Todos os Serviços
+              Ver Todos los Servicios
             </Button>
           </Link>
           <Link href="/booking">
             <Button variant="gold" className="premium-shadow group">
-              Agendar
+              Reservar cita
               <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Button>
           </Link>

@@ -10,26 +10,26 @@ const steps = [
   {
     icon: Wine,
     number: "01",
-    title: "Boas-vindas",
-    description: "Chegue, respire e se sinta em casa. Seu momento de cuidado começa aqui.",
+    title: "Bienvenida",
+    description: "Disfruta de un ambiente exclusivo y relajante. Tu momento de cuidado premium comienza aquí.",
   },
   {
     icon: MessageCircle,
     number: "02",
     title: "Consulta",
-    description: "A gente escuta suas preferências e indica o melhor para o seu tipo de fio e formato do rosto.",
+    description: "Analizamos tus rasgos faciales y tono de piel para diseñar la técnica perfecta para ti.",
   },
   {
     icon: Scissors,
     number: "03",
     title: "Técnica",
-    description: "Execução cuidadosa, produtos de qualidade e detalhes bem feitos — do começo ao acabamento.",
+    description: "Ejecución cuidadosa, productos de calidad y detalles bien realizados — desde el inicio hasta el acabado.",
   },
   {
     icon: Sparkles,
     number: "04",
-    title: "Finalização",
-    description: "Você sai leve, confiante e com um resultado que realça sua beleza de forma natural.",
+    title: "Finalización",
+    description: "Saldrás ligera, confiada y con un resultado que resalta tu belleza de forma natural.",
   },
 ]
 
@@ -78,10 +78,10 @@ export function ExperienceSection() {
           className="text-center mb-16 lg:mb-24"
         >
           <p className="text-[#c9a961] text-sm tracking-[0.3em] uppercase mb-4">
-            A Experiência
+            La Experiencia
           </p>
           <h2 className="text-4xl lg:text-5xl font-semibold text-[#fafafa]">
-            Seu <span className="font-serif italic text-[#c9a961]">Ritual</span> Aguarda
+            Tu <span className="font-serif italic text-[#c9a961]">Ritual</span> Aguarda
           </h2>
         </div>
 

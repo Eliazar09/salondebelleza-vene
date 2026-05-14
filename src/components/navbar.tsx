@@ -8,10 +8,10 @@ import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
 
 const navLinks = [
-  { href: "/", label: "Início" },
-  { href: "/services", label: "Serviços" },
-  { href: "/gallery", label: "Galeria" },
-  { href: "/booking", label: "Agendar" },
+  { href: "/", label: "Inicio" },
+  { href: "/services", label: "Servicios" },
+  { href: "/gallery", label: "Galería" },
+  { href: "/booking", label: "Reservar" },
 ]
 
 export function Navbar() {
@@ -43,9 +43,9 @@ export function Navbar() {
         <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
           <div className="flex items-center justify-between h-20 relative">
             {/* Logo - Left */}
-            <Link href="/" className="flex items-center">
-              <span className="text-lg font-semibold text-[#fafafa]">
-                Studio <span className="text-[#c9a961]">Klissia Rayane</span>
+            <Link href="/" className="inline-block group">
+              <span className="text-2xl font-semibold tracking-tighter text-[#fafafa] transition-colors group-hover:text-[#c9a961]">
+                MIAMI STYLLS
               </span>
             </Link>
 
@@ -88,7 +88,7 @@ export function Navbar() {
 
             {/* WhatsApp Button - Right */}
             <a 
-              href="https://wa.me/5595991267894" 
+              href="https://wa.me/584141699512" 
               target="_blank" 
               rel="noopener noreferrer"
               className="hidden md:flex items-center gap-2 bg-[#c9a961] text-[#0a0a0a] px-5 py-2.5 rounded-full font-medium text-sm hover:bg-[#d4b978] transition-colors"
@@ -132,7 +132,7 @@ export function Navbar() {
                 </Link>
               ))}
               <a 
-                href="https://wa.me/5595991267894" 
+                href="https://wa.me/584141699512" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 onClick={() => setIsMobileMenuOpen(false)}

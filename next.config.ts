@@ -1,10 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // GitHub Pages static export
+  // GitHub Pages static export (only for production)
   output: 'export',
-  distDir: 'dist',
-  assetPrefix: '.',
   experimental: {
     optimizePackageImports: ['framer-motion', 'gsap', 'lucide-react'],
     scrollRestoration: true,

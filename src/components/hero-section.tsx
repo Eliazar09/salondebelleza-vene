@@ -6,14 +6,13 @@ import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
-import { ArrowRight, Users } from "lucide-react"
+import { ArrowRight, Star } from "lucide-react"
 import Link from "next/link"
 import { beautyImages } from "@/services/pexels"
 
 export function HeroSection() {
   const [email, setEmail] = useState("")
   const videoRef = useRef<HTMLDivElement>(null)
-  const contentRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger)
@@ -64,71 +63,80 @@ export function HeroSection() {
   }
 
   return (
-    <section className="relative min-h-[110vh] overflow-hidden">
-      {/* Video Background */}
-      <div ref={videoRef} className="absolute inset-0 z-0 h-[130%]">
+    <section className="relative min-h-[100vh] flex items-center justify-center overflow-hidden">
+      {/* Background Media */}
+      <div ref={videoRef} className="absolute inset-0 z-0 h-[120%]">
         <video
           autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
           className="w-full h-full object-cover"
-          poster={beautyImages.hero.fallback}
+          poster="/ana.png"
         >
           <source src={beautyImages.videos.hero} type="video/mp4" />
-          <source src={beautyImages.videos.heroHD} type="video/mp4" />
         </video>
-        {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0a0a0a]" />
-        <div className="absolute inset-0 bg-[#0a0a0a]/40" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/60 via-[#0a0a0a]/40 to-[#0a0a0a]" />
       </div>
 
-      {/* Content */}
-      <div className="relative z-10 max-w-[1200px] mx-auto px-6 lg:px-12 pt-[290px] pb-20">
+      {/* Content Container */}
+      <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12 w-full text-center">
         <motion.div
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="flex flex-col gap-8"
+          className="flex flex-col items-center gap-8"
         >
+          {/* Badge */}
+          <motion.div
+            variants={itemVariants}
+            className="flex items-center gap-2 bg-[#c9a961]/10 border border-[#c9a961]/20 rounded-full px-4 py-1.5"
+          >
+            <Star className="w-4 h-4 text-[#c9a961] fill-[#c9a961]" />
+            <span className="text-[#c9a961] text-xs font-semibold tracking-widest uppercase">
+              Estética Facial de Lujo en Maracaibo
+            </span>
+          </motion.div>
+
           {/* Headline */}
-          <motion.div variants={itemVariants} className="max-w-[1200px] text-center mx-auto">
-            <h1 className="relative inline-block text-[42px] sm:text-[64px] lg:text-[82px] font-semibold leading-[1.1] text-[#fafafa] tracking-tight">
-              <span className="relative z-10 px-6 sm:px-10 py-3 sm:py-4 block">
-                Realce sua beleza com quem entende de <span className="font-serif italic tracking-wide text-[#c9a961]">autoestima</span>
-              </span>
+          <motion.div variants={itemVariants} className="max-w-4xl">
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-semibold leading-[1.05] text-[#fafafa] tracking-tight">
+              Realza tu Belleza con <br />
+              <span className="font-serif italic text-[#c9a961]">MiamiStylls</span>
             </h1>
           </motion.div>
 
-          {/* Subtext */}
+          {/* Subheadline */}
           <motion.p
             variants={itemVariants}
-            className="text-xl text-[#ffffff] max-w-[600px] text-center mx-auto"
+            className="text-lg md:text-xl text-[#ffffff]/90 max-w-2xl leading-relaxed"
           >
-            Beleza & autoestima em cada detalhe
+            Especialistas en Micropigmentación, Diseño de Cejas y Faciales Premium. 
+            El toque maestro de <span className="text-[#c9a961] font-medium">Ana Rodriguez</span> para una mirada inolvidable.
           </motion.p>
 
-          {/* Email CTA */}
+          {/* Actions */}
           <motion.div
             variants={itemVariants}
-            className="flex flex-col sm:flex-row gap-4 max-w-[480px] mx-auto"
+            className="flex flex-col sm:flex-row gap-5 mt-4"
           >
-            <Input
-              type="email"
-              placeholder="Digite seu e-mail"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="h-12 rounded-full px-6 bg-[#0a0a0a]/80 border-[#262626] text-[#fafafa] placeholder:text-[#ffffff] focus-visible:ring-[#c9a961]"
-            />
             <Link href="/booking">
               <Button
                 variant="gold"
-                size="lg"
-                className="h-12 rounded-full px-8 premium-shadow group"
+                size="xl"
+                className="h-14 rounded-full px-10 premium-shadow group text-base"
               >
-                Agendar horário
-                <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+                Agendar Cita
+                <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
+              </Button>
+            </Link>
+            <Link href="/services">
+              <Button
+                variant="outline"
+                size="xl"
+                className="h-14 rounded-full px-10 border-[#ffffff]/20 text-[#fafafa] hover:bg-[#fafafa]/10 text-base"
+              >
+                Explorar Servicios
               </Button>
             </Link>
           </motion.div>
@@ -136,25 +144,36 @@ export function HeroSection() {
           {/* Social Proof */}
           <motion.div
             variants={itemVariants}
-            className="flex items-center gap-3 mt-4 mx-auto"
+            className="flex items-center gap-4 mt-8"
           >
-            <div className="flex -space-x-2">
-              {[1, 2, 3, 4].map((i) => (
+            <div className="flex -space-x-3">
+              {[1, 2, 3].map((i) => (
                 <div
                   key={i}
-                  className="w-8 h-8 rounded-full bg-gradient-to-br from-[#c9a961] to-[#a88b4a] border-2 border-[#0a0a0a] flex items-center justify-center text-xs font-medium text-[#0a0a0a]"
+                  className="w-10 h-10 rounded-full border-2 border-[#0a0a0a] bg-[#1a1a1a] flex items-center justify-center"
                 >
-                  {String.fromCharCode(64 + i)}
+                  <div className="w-full h-full rounded-full bg-gradient-to-br from-[#c9a961] to-[#8a723d]" />
                 </div>
               ))}
             </div>
-            <div className="flex items-center gap-2 text-sm text-[#ffffff]">
-              <Users className="w-4 h-4 text-[#c9a961]" />
-              <span>Klissia Rayane • Manaus - AM</span>
+            <div className="text-left">
+              <p className="text-[#fafafa] font-medium leading-none">Ana Rodriguez</p>
+              <p className="text-[#ffffff]/60 text-sm mt-1">Master en Micropigmentación</p>
             </div>
           </motion.div>
         </motion.div>
       </div>
+
+      {/* Scroll Indicator */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 2, duration: 1 }}
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3"
+      >
+        <span className="text-[10px] uppercase tracking-[0.4em] text-[#ffffff]/40">Deslizar</span>
+        <div className="w-px h-12 bg-gradient-to-b from-[#c9a961] to-transparent" />
+      </motion.div>
     </section>
   )
 }

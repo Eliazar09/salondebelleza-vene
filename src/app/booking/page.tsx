@@ -40,27 +40,30 @@ const initialForm: FormData = {
   primeiraVez: "nao", termos: false,
 }
 
-const steps = ["Seus Dados", "Serviço", "Preferências", "Confirmação"]
+const steps = ["Tus Datos", "Servicio", "Preferencias", "Confirmación"]
 
 const servicos = [
-  { id: "alisamento", nome: "Alisamento capilar", descricao: "Fios alinhados, brilho e acabamento natural", duracao: "A definir", preco: "R$ 100", popular: true },
-  { id: "cilios", nome: "Extensão de cílios", descricao: "Volume e leveza para realçar o olhar", duracao: "A definir", preco: "R$ 100" },
-  { id: "sobrancelhas", nome: "Design de sobrancelhas", descricao: "Simetria e definição para valorizar seus traços", duracao: "A definir", preco: "R$ 100" },
+  { id: "micropigmentacion", nome: "Micropigmentación", descricao: "Cejas perfectas y naturales con efecto duradero", duracao: "2h", preco: "$ 20", popular: true },
+  { id: "microblading", nome: "Microblading", descricao: "Diseño pelo a pelo hiperrealista", duracao: "1.5h", preco: "$ 15" },
+  { id: "microshading", nome: "Microshading", descricao: "Efecto polvo para cejas más definidas", duracao: "2h", preco: "$ 25" },
+  { id: "neutralizacion", nome: "Neutralización de Labios", descricao: "Corrige el tono natural de tus labios", duracao: "2h", preco: "$ 20" },
+  { id: "microlips", nome: "Microlips", descricao: "Color y definición para tus labios", duracao: "2h", preco: "$ 25" },
+  { id: "delineado", nome: "Delineado de Ojos", descricao: "Realza tu mirada de forma permanente", duracao: "1.5h", preco: "$ 20" },
 ]
 
-const diasSemana = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"]
+const diasSemana = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"]
 
 const horarios = [
-  { label: "Manhã", sub: "9h - 12h" },
+  { label: "Mañana", sub: "9h - 12h" },
   { label: "Tarde", sub: "12h - 17h" },
-  { label: "Noite", sub: "17h - 19h" },
+  { label: "Noche", sub: "17h - 19h" },
 ]
 
 const faq = [
-  { q: "Quais são os horários de funcionamento?", a: "Segunda a Sexta: 9h - 19h, Sábado: 9h - 17h, Domingo: Fechado." },
-  { q: "Preciso fazer agendamento?", a: "Atendemos com hora marcada para garantir um atendimento tranquilo e no seu tempo." },
-  { q: "Posso cancelar ou remarcar?", a: "Sim, pedimos pelo menos 24 horas de antecedência para cancelamentos ou remarcações." },
-  { q: "Como devo me preparar para a visita?", a: "Venha tranquila. Se tiver alguma preferência, descreva nas observações para alinharmos antes do atendimento." },
+  { q: "¿Cuáles son los horarios de atención?", a: "Lunes a Viernes: 9h - 19h, Sábado: 9h - 17h, Domingo: Cerrado." },
+  { q: "¿Necesito pedir cita?", a: "Atendemos con cita previa para garantizar una atención tranquila y a su tiempo." },
+  { q: "¿Puedo cancelar o reprogramar?", a: "Sí, pedimos al menos 24 horas de anticipación para cancelaciones o reprogramaciones." },
+  { q: "¿Cómo debo prepararme para la visita?", a: "Ven tranquila. Si tienes alguna preferencia, descríbela en las observaciones para coordinar antes de la atención." },
 ]
 
 export default function BookingPage() {
@@ -80,8 +83,8 @@ export default function BookingPage() {
     return true
   }
 
-  const PHONE = "95991267894"
-  const PHONE_E164 = `55${PHONE}`
+  const PHONE = "4141699512"
+  const PHONE_E164 = `58${PHONE}`
 
   const handleSubmit = () => {
     if (!form.termos) return
@@ -89,21 +92,21 @@ export default function BookingPage() {
     const servicoSelecionado = servicos.find(s => s.id === form.servico)
 
     const msg = [
-      "AGENDAMENTO - KLISSIA RAYANE",
+      "CITA - MIAMISTYLLS",
       "",
-      "DADOS DO CLIENTE",
-      `Nome: ${form.nome}`,
-      `Telefone: ${form.telefone}`,
-      form.comoConheceu ? `Como conheceu: ${form.comoConheceu}` : "",
+      "DATOS DEL CLIENTE",
+      `Nombre: ${form.nome}`,
+      `Teléfono: ${form.telefone}`,
+      form.comoConheceu ? `Cómo nos conoció: ${form.comoConheceu}` : "",
       "",
-      "SERVIÇO",
-      `Serviço: ${servicoSelecionado?.nome}`,
-      form.descricao ? `Descrição: ${form.descricao}` : "",
-      `Primeira vez: ${form.primeiraVez === "sim" ? "Sim" : "Não"}`,
+      "SERVICIO",
+      `Servicio: ${servicoSelecionado?.nome}`,
+      form.descricao ? `Descripción: ${form.descricao}` : "",
+      `Primera vez: ${form.primeiraVez === "sim" ? "Sí" : "No"}`,
       "",
-      "PREFERÊNCIAS",
-      `Dia preferido: ${form.diaPreferido}`,
-      `Horário: ${form.horario}`,
+      "PREFERENCIAS",
+      `Día preferido: ${form.diaPreferido}`,
+      `Horario: ${form.horario}`,
     ].filter(Boolean).join("\n")
 
     const url = `https://wa.me/${PHONE_E164}?text=${encodeURIComponent(msg)}`
@@ -131,14 +134,14 @@ export default function BookingPage() {
         <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/70 via-[#0a0a0a]/50 to-[#0a0a0a]" />
         <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-6">
           <div className="flex items-center gap-2 text-[#ffffff] text-xs tracking-widest mb-4">
-            <Link href="/" className="hover:text-[#fafafa] transition-colors">Início</Link>
+            <Link href="/" className="hover:text-[#fafafa] transition-colors">Inicio</Link>
             <ChevronRight size={12} />
             <span className="text-[#fafafa]">Agendar</span>
           </div>
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-semibold text-[#fafafa] tracking-wide">
-            AGENDE SEU <span className="font-serif italic text-[#c9a961]">HORÁRIO</span>
+            AGENDA TU <span className="font-serif italic text-[#c9a961]">CITA</span>
           </h1>
-          <p className="text-[#ffffff] text-sm mt-2">Dê o primeiro passo para sua transformação</p>
+          <p className="text-[#ffffff] text-sm mt-2">Da el primer paso para tu transformación</p>
         </div>
       </div>
 
@@ -146,9 +149,9 @@ export default function BookingPage() {
         {submitted ? (
           <div className="max-w-lg mx-auto text-center py-20">
             <CheckCircle2 size={64} className="text-[#c9a961] mx-auto mb-6" />
-            <h2 className="text-4xl font-semibold mb-3 tracking-wide text-[#fafafa]">SOLICITAÇÃO ENVIADA!</h2>
+            <h2 className="text-4xl font-semibold mb-3 tracking-wide text-[#fafafa]">¡SOLICITUD ENVIADA!</h2>
             <p className="text-[#ffffff] text-sm leading-relaxed mb-3">
-              Sua solicitação de agendamento foi enviada. Nossa equipe entrará em contato em breve para confirmar seu horário.
+              Tu solicitud de cita ha sido enviada. Nuestro equipo se pondrá en contacto pronto para confirmar tu horario.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <a
@@ -158,13 +161,13 @@ export default function BookingPage() {
                 className="inline-flex items-center justify-center gap-2 bg-[#c9a961] text-[#0a0a0a] px-8 py-3 rounded-lg font-medium text-sm tracking-wider hover:bg-[#d4b978] transition-colors"
               >
                 <MessageCircle size={16} />
-                FALAR NO WHATSAPP
+                HABLAR POR WHATSAPP
               </a>
               <Link
                 href="/"
                 className="inline-block border border-[#262626] text-[#fafafa] px-8 py-3 rounded-lg font-medium text-sm tracking-wider hover:bg-[#1a1a1a] transition-colors"
               >
-                VOLTAR AO INÍCIO
+                VOLVER AL INICIO
               </Link>
             </div>
           </div>
@@ -209,50 +212,43 @@ export default function BookingPage() {
                   {/* Step 0 - Dados */}
                   {step === 0 && (
                     <div className="space-y-5">
-                      <h2 className="text-2xl font-semibold tracking-wider mb-6 text-[#fafafa]">SEUS DADOS</h2>
+                      <h2 className="text-2xl font-semibold tracking-wider mb-6 text-[#fafafa]">TUS DATOS</h2>
                       <div>
-                        <label className="block text-xs tracking-widest text-[#ffffff] uppercase mb-2">Nome Completo *</label>
+                        <label className="block text-xs tracking-widest text-[#ffffff] uppercase mb-2">Nombre Completo *</label>
                         <input
                           type="text"
                           value={form.nome}
                           onChange={e => setField("nome", e.target.value)}
-                          placeholder="Seu nome completo"
+                          placeholder="Tu nombre completo"
                           className="w-full bg-[#0a0a0a] border border-[#262626] rounded-lg px-4 py-3 text-sm text-[#fafafa] focus:outline-none focus:border-[#c9a961] transition-colors"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs tracking-widest text-[#ffffff] uppercase mb-2">Telefone *</label>
+                        <label className="block text-xs tracking-widest text-[#ffffff] uppercase mb-2">Teléfono *</label>
                         <input
                           type="tel"
                           value={form.telefone}
                           onChange={e => {
                             const raw = e.target.value.replace(/\D/g, '').slice(0, 11)
-                            let masked = raw
-                            if (raw.length > 2) {
-                              masked = `(${raw.slice(0, 2)}) ${raw.slice(2)}`
-                              if (raw.length > 7) {
-                                masked = `(${raw.slice(0, 2)}) ${raw.slice(2, 7)}-${raw.slice(7)}`
-                              }
-                            }
-                            setField("telefone", masked)
+                            setField("telefone", raw)
                           }}
-                          placeholder="(92) 99999-0000"
+                          placeholder="+58 412 0000000"
                           className="w-full bg-[#0a0a0a] border border-[#262626] rounded-lg px-4 py-3 text-sm text-[#fafafa] focus:outline-none focus:border-[#c9a961] transition-colors"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs tracking-widest text-[#ffffff] uppercase mb-2">Como nos conheceu?</label>
+                        <label className="block text-xs tracking-widest text-[#ffffff] uppercase mb-2">¿Cómo nos conoció?</label>
                         <select
                           value={form.comoConheceu}
                           onChange={e => setField("comoConheceu", e.target.value)}
                           className="w-full bg-[#0a0a0a] border border-[#262626] rounded-lg px-4 py-3 text-sm text-[#fafafa] focus:outline-none focus:border-[#c9a961] transition-colors"
                         >
-                          <option value="">Selecione...</option>
+                          <option value="">Seleccione...</option>
                           <option>Instagram</option>
                           <option>Google</option>
-                          <option>Indicação de amigo</option>
+                          <option>Recomendación de amigo</option>
                           <option>Facebook</option>
-                          <option>Outro</option>
+                          <option>Otro</option>
                         </select>
                       </div>
                     </div>
@@ -261,7 +257,7 @@ export default function BookingPage() {
                   {/* Step 1 - Servico */}
                   {step === 1 && (
                     <div className="space-y-5">
-                      <h2 className="text-2xl font-semibold tracking-wider mb-6 text-[#fafafa]">SELECIONE O SERVIÇO</h2>
+                      <h2 className="text-2xl font-semibold tracking-wider mb-6 text-[#fafafa]">SELECCIONA EL SERVICIO</h2>
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                         {servicos.map((servico) => (
                           <div
@@ -298,11 +294,11 @@ export default function BookingPage() {
                         ))}
                       </div>
                       <div>
-                        <label className="block text-xs tracking-widest text-[#ffffff] uppercase mb-2">Observações</label>
+                        <label className="block text-xs tracking-widest text-[#ffffff] uppercase mb-2">Observaciones</label>
                         <textarea
                           value={form.descricao}
                           onChange={e => setField("descricao", e.target.value)}
-                          placeholder="Algum pedido especial ou preferência?"
+                          placeholder="¿Algún pedido especial o preferencia?"
                           rows={3}
                           className="w-full bg-[#0a0a0a] border border-[#262626] rounded-lg px-4 py-3 text-sm text-[#fafafa] focus:outline-none focus:border-[#c9a961] transition-colors resize-none"
                         />
@@ -313,9 +309,9 @@ export default function BookingPage() {
                   {/* Step 2 - Preferencias */}
                   {step === 2 && (
                     <div className="space-y-5">
-                      <h2 className="text-2xl font-semibold tracking-wider mb-6 text-[#fafafa]">PREFERÊNCIAS</h2>
+                      <h2 className="text-2xl font-semibold tracking-wider mb-6 text-[#fafafa]">PREFERENCIAS</h2>
                       <div>
-                        <label className="block text-xs tracking-widest text-[#ffffff] uppercase mb-2">Dia Preferido *</label>
+                        <label className="block text-xs tracking-widest text-[#ffffff] uppercase mb-2">Día Preferido *</label>
                         <div className="flex flex-wrap gap-2">
                           {diasSemana.map(dia => (
                             <button
@@ -333,7 +329,7 @@ export default function BookingPage() {
                         </div>
                       </div>
                       <div>
-                        <label className="block text-xs tracking-widest text-[#ffffff] uppercase mb-2">Horário Preferido *</label>
+                        <label className="block text-xs tracking-widest text-[#ffffff] uppercase mb-2">Horario Preferido *</label>
                         <div className="grid grid-cols-3 gap-3">
                           {horarios.map(h => (
                             <button
@@ -356,7 +352,7 @@ export default function BookingPage() {
                         </div>
                       </div>
                       <div>
-                        <label className="block text-xs tracking-widest text-[#ffffff] uppercase mb-2">Primeira visita?</label>
+                        <label className="block text-xs tracking-widest text-[#ffffff] uppercase mb-2">¿Primera visita?</label>
                         <div className="flex gap-3">
                           {["sim", "nao"].map(v => (
                             <button
@@ -366,7 +362,7 @@ export default function BookingPage() {
                                 form.primeiraVez === v ? "bg-[#c9a961] text-[#0a0a0a] border-[#c9a961]" : "border-[#262626] text-[#ffffff] hover:border-[#c9a961]/30"
                               }`}
                             >
-                              {v === "sim" ? "Sim" : "Não"}
+                              {v === "sim" ? "Sí" : "No"}
                             </button>
                           ))}
                         </div>
@@ -377,14 +373,14 @@ export default function BookingPage() {
                   {/* Step 3 - Confirmacao */}
                   {step === 3 && (
                     <div>
-                      <h2 className="text-2xl font-semibold tracking-wider mb-6 text-[#fafafa]">CONFIRMAÇÃO</h2>
+                      <h2 className="text-2xl font-semibold tracking-wider mb-6 text-[#fafafa]">CONFIRMACIÓN</h2>
                       <div className="space-y-3 mb-8">
                         {[
-                          { label: "Nome", value: form.nome },
-                          { label: "Telefone", value: form.telefone },
-                          { label: "Serviço", value: servicos.find(s => s.id === form.servico)?.nome },
-                          { label: "Dia", value: form.diaPreferido },
-                          { label: "Horário", value: form.horario },
+                          { label: "Nombre", value: form.nome },
+                          { label: "Teléfono", value: form.telefone },
+                          { label: "Servicio", value: servicos.find(s => s.id === form.servico)?.nome },
+                          { label: "Día", value: form.diaPreferido },
+                          { label: "Horario", value: form.horario },
                         ].map(item => (
                           <div key={item.label} className="flex justify-between py-2.5 border-b border-[#262626]">
                             <span className="text-xs tracking-widest text-[#ffffff] uppercase">{item.label}</span>
@@ -400,7 +396,7 @@ export default function BookingPage() {
                           className="mt-0.5 accent-[#c9a961] w-4 h-4 shrink-0"
                         />
                         <span className="text-sm text-[#ffffff] leading-relaxed">
-                          Concordo com os <a href="#" className="text-[#c9a961] underline">Termos de Serviço</a> e <a href="#" className="text-[#c9a961] underline">Política de Privacidade</a>.
+                          Acepto los <a href="#" className="text-[#c9a961] underline">Términos de Servicio</a> y la <a href="#" className="text-[#c9a961] underline">Política de Privacidad</a>.
                         </span>
                       </label>
                     </div>
@@ -414,7 +410,7 @@ export default function BookingPage() {
                         className="flex items-center gap-2 text-sm font-medium text-[#ffffff] hover:text-[#fafafa] transition-colors"
                       >
                         <ArrowLeft size={16} />
-                        Voltar
+                        Volver
                       </button>
                     )}
                     {step < 3 ? (
@@ -433,7 +429,7 @@ export default function BookingPage() {
                         className="bg-[#c9a961] text-[#0a0a0a] px-8 py-3 rounded-lg font-medium text-sm tracking-wider hover:bg-[#d4b978] transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2"
                       >
                         <MessageCircle size={16} />
-                        Agende seu horário
+                        Agenda tu cita
                       </button>
                     )}
                   </div>
@@ -448,15 +444,15 @@ export default function BookingPage() {
                 <div className="flex items-start gap-3">
                   <Clock size={18} className="text-[#c9a961] mt-0.5 shrink-0" />
                   <div>
-                    <p className="text-sm font-semibold text-[#fafafa] mb-1">Tempo de Resposta</p>
-                    <p className="text-xs text-[#ffffff] leading-relaxed">Respondemos em até 24 horas úteis.</p>
+                    <p className="text-sm font-semibold text-[#fafafa] mb-1">Tiempo de Respuesta</p>
+                    <p className="text-xs text-[#ffffff] leading-relaxed">Respondemos en menos de 24 horas hábiles.</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <AlertTriangle size={18} className="text-[#c9a961] mt-0.5 shrink-0" />
                   <div>
-                    <p className="text-sm font-semibold text-[#fafafa] mb-1">Política de Cancelamento</p>
-                    <p className="text-xs text-[#ffffff] leading-relaxed">Pedimos 24 horas de antecedência para cancelamentos.</p>
+                    <p className="text-sm font-semibold text-[#fafafa] mb-1">Política de Cancelación</p>
+                    <p className="text-xs text-[#ffffff] leading-relaxed">Pedimos 24 horas de anticipación para cancelaciones.</p>
                   </div>
                 </div>
               </div>
@@ -465,7 +461,7 @@ export default function BookingPage() {
               <div className="bg-[#141414] border border-[#262626] rounded-2xl p-6">
                 <div className="flex items-center gap-2 mb-5">
                   <HelpCircle size={18} className="text-[#c9a961]" />
-                  <h3 className="text-lg font-semibold tracking-widest text-[#fafafa]">Dúvidas</h3>
+                  <h3 className="text-lg font-semibold tracking-widest text-[#fafafa]">Dudas</h3>
                 </div>
                 <div className="space-y-3">
                   {faq.map((item, i) => (
@@ -488,15 +484,15 @@ export default function BookingPage() {
               {/* PHONE CTA */}
               <div className="bg-[#c9a961] rounded-2xl p-6 text-center">
                 <p className="text-xl font-semibold tracking-wider mb-2 text-[#0a0a0a]">WHATSAPP</p>
-                <p className="text-xs text-[#0a0a0a]/70 mb-4">Clique para agendar com a gente.</p>
+                <p className="text-xs text-[#0a0a0a]/70 mb-4">Haz clic para agendar con nosotros.</p>
                 <a
-                  href={`https://wa.me/${PHONE_E164}`}
+                  href={`https://wa.me/58${PHONE}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 bg-[#0a0a0a] text-[#c9a961] px-6 py-2.5 rounded-lg font-medium text-sm tracking-wider hover:bg-[#1a1a1a] transition-colors"
                 >
                   <MessageCircle size={15} />
-                  Agendar no WhatsApp
+                  Agendar por WhatsApp
                 </a>
               </div>
             </div>

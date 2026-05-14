@@ -120,13 +120,13 @@ export function GalleryPreview() {
           className="header-content text-center mb-16"
         >
           <p className="text-[#c9a961] text-sm tracking-[0.3em] uppercase mb-4">
-            Portfólio
+            Portafolio
           </p>
           <h2 className="text-4xl lg:text-5xl font-semibold text-[#fafafa]">
-            A <span className="font-serif italic text-[#c9a961]">Galeria</span>
+            La <span className="font-serif italic text-[#c9a961]">Galería</span>
           </h2>
           <p className="text-[#ffffff] text-lg mt-4 max-w-[600px] mx-auto">
-            Uma coleção curada das nossas melhores transformações
+            Una colección curada de nuestras mejores transformaciones
           </p>
         </div>
 
@@ -173,7 +173,7 @@ export function GalleryPreview() {
         >
           <Link href="/gallery">
             <Button variant="outline" className="mr-4 border-[#262626] text-[#fafafa] hover:bg-[#1a1a1a]">
-              Ver Tudo
+              Ver Todo
             </Button>
           </Link>
         </div>

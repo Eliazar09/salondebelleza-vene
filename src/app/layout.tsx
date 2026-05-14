@@ -1,147 +1,112 @@
-import type { Metadata, Viewport } from "next"
+import type { Metadata } from "next"
+import { Inter, Playfair_Display } from "next/font/google"
 import "./globals.css"
-import { SmoothScroll } from "@/components/ui/smooth-scroll"
+import type React from "react"
 
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  maximumScale: 5,
-  themeColor: "#0a0a0a",
-}
+const inter = Inter({ 
+  subsets: ["latin"],
+  variable: "--font-inter",
+})
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-playfair",
+})
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://klissiarayane.com.br"),
-  title: {
-    default: "Klissia Rayane | Beleza feminina em Manaus - AM",
-    template: "%s | Klissia Rayane",
-  },
-  description:
-    "Beleza & autoestima em cada detalhe. Alisamentos, extensão de cílios e design de sobrancelhas em Manaus - AM. Agende seu horário pelo WhatsApp.",
+  title: "MiamiStylls | Micropigmentación y Estética Facial Premium",
+  description: "Especialista en micropigmentación, diseño de cejas y estética facial en Maracaibo, Venezuela. Ana Rodriguez resalta tu belleza natural con técnicas de lujo.",
   keywords: [
-    "salao de beleza manaus",
-    "beleza feminina manaus",
-    "alisamento capilar manaus",
-    "extensao de cilios manaus",
-    "design de sobrancelhas manaus",
-    "estetica manaus am",
-    "klissia rayane",
+    "micropigmentación maracaibo",
+    "microblading venezuela",
+    "ana rodriguez estética",
+    "miamistylls",
+    "cejas perfectas",
+    "neutralización de labios",
+    "pestañas maracaibo"
   ],
-  authors: [{ name: "Klissia Rayane" }],
-  creator: "Klissia Rayane",
-  publisher: "Klissia Rayane",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  alternates: {
-    canonical: "https://klissiarayane.com.br",
-  },
+  metadataBase: new URL("https://miamistylls.com"),
+  authors: [{ name: "Ana Rodriguez" }],
+  creator: "MiamiStylls",
+  publisher: "MiamiStylls",
+  robots: "index, follow",
   openGraph: {
-    title: "Klissia Rayane | Beleza feminina em Manaus - AM",
-    description: "Beleza & autoestima em cada detalhe. Alisamentos, cílios e sobrancelhas.",
-    url: "https://klissiarayane.com.br",
-    siteName: "Klissia Rayane",
+    type: "website",
+    locale: "es_VE",
+    url: "https://miamistylls.com",
+    title: "MiamiStylls | Micropigmentación Premium",
+    description: "Transforma tu mirada con Ana Rodriguez en Maracaibo.",
+    siteName: "MiamiStylls",
     images: [
       {
-        url: "/image.png",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Klissia Rayane - Beleza feminina em Manaus - AM",
+        alt: "MiamiStylls — Ana Rodriguez",
       },
     ],
-    locale: "pt_BR",
-    type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Klissia Rayane | Beleza feminina em Manaus - AM",
-    description: "Alisamentos, extensão de cílios e design de sobrancelhas.",
-    images: ["/image.png"],
+    title: "MiamiStylls | Estética Facial",
+    description: "Micropigmentación de lujo en Maracaibo.",
+    images: ["/og-image.png"],
   },
-  verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+  alternates: {
+    canonical: "https://miamistylls.com",
   },
-  category: "business",
 }
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "BeautySalon",
-  "name": "Klissia Rayane",
-  "image": "https://klissiarayane.com.br/image.png",
-  "@id": "https://klissiarayane.com.br",
-  "url": "https://klissiarayane.com.br",
-  "telephone": "+5595991267894",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Manaus",
-    "addressRegion": "AM",
-    "addressCountry": "BR"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": -3.119,
-    "longitude": -60.0217
-  },
-  "openingHoursSpecification": [
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      "opens": "09:00",
-      "closes": "19:00"
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": "Saturday",
-      "opens": "09:00",
-      "closes": "17:00"
-    }
-  ],
-  "sameAs": [
-    "https://www.instagram.com/",
-    "https://www.facebook.com/"
-  ],
-}
-
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode
-}>) {
+}) {
   return (
-    <html lang="pt-BR" dir="ltr">
+    <html lang="es" className="scroll-smooth">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://videos.pexels.com" />
-        <link rel="dns-prefetch" href="https://images.pexels.com" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap"
-          rel="stylesheet"
-        />
-        <meta name="format-detection" content="telephone=no" />
-        <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-        <meta name="apple-mobile-web-app-title" content="Klissia Rayane" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <link rel="manifest" href="/manifest.json" />
-      </head>
-      <body className="antialiased bg-[#0a0a0a] text-[#fafafa] overflow-x-hidden">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "BeautySalon",
+              "name": "MiamiStylls",
+              "image": "https://miamistylls.com/ana.png",
+              "@id": "https://miamistylls.com",
+              "url": "https://miamistylls.com",
+              "telephone": "+584141699512",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Maracaibo",
+                "addressLocality": "Maracaibo",
+                "addressRegion": "Zulia",
+                "addressCountry": "VE"
+              },
+              "geo": {
+                "@type": "GeoCoordinates",
+                "latitude": 10.6427,
+                "longitude": -71.6125
+              },
+              "openingHoursSpecification": {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday"
+                ],
+                "opens": "09:00",
+                "closes": "19:00"
+              }
+            })
+          }}
         />
-        <SmoothScroll>
-          {children}
-        </SmoothScroll>
+      </head>
+      <body className={`${inter.variable} ${playfair.variable} font-sans bg-[#0a0a0a] text-white antialiased`}>
+        {children}
       </body>
     </html>
   )
